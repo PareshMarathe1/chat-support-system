@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Support Client</title>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h1>Chat Support</h1>
+
+    <section class="panel">
+      <h2>1) Backend Config</h2>
+      <label>Backend URL (e.g., http://localhost:4000)</label>
+      <input id="backendUrl" placeholder="http://localhost:4000" />
+      <label>API Key</label>
+      <input id="apiKey" placeholder="supersecretapikey" />
+    </section>
+
+    <section class="panel">
+      <h2>2) Start Session</h2>
+      <button id="startBtn">Start Support Session</button>
+      <div id="sessionInfo"></div>
+    </section>
+
+    <section class="panel">
+      <h2>3) Join Room</h2>
+      <label>Your Name</label>
+      <input id="name" placeholder="Alex"/>
+      <label>Role</label>
+      <select id="role">
+        <option value="user">user</option>
+        <option value="agent">agent</option>
+      </select>
+      <button id="joinBtn">Join</button>
+    </section>
+
+    <section class="panel">
+      <h2>4) Chat</h2>
+      <div id="history"></div>
+      <div class="msgbox">
+        <input id="messageInput" placeholder="Type a message..." />
+        <button id="sendBtn">Send</button>
+        <button id="endBtn">End Session</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
